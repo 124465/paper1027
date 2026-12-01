@@ -1,0 +1,40 @@
+# ---- 数据与模型（不入库）----
+data/
+outputs/
+logs/
+results/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.trt
+
+# ---- 第三方代码 ----
+third_party/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- 环境 ----
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# ---- 编辑器 ----
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+
+# ---- 备份 ----
+*.bak

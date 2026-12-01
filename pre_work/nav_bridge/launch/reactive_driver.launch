@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!--
+  pre_work reactive driver: RGB -> semantic cost -> pixel-space A* -> /cmd_vel.
+
+  Runs pre_work's OWN planner end-to-end in the Isaac scene, bypassing
+  Offroad-Nav's nav_stack. Do NOT launch this together with vln_bringup.launch:
+  both publish /cmd_vel and will fight each other.
+
+  Optional goal: publish a geometry_msgs/PoseStamped on /reactive_driver/goal
+  (default frame odom) and the driver will steer towards it, stopping within
+  goal_reached_dist. Without a goal it just follows the drivable corridor.
+
+  Usage:
+    roslaunch nav_bridge reactive_driver.launch
+    roslaunch nav_bridge reactive_driver.launch forward_speed:=0.4
+    rostopic pub -1 /reactive_driver/goal geometry_msgs/PoseStamped \
+      '{header: {frame_id: "odom"}, pose: {position: {x: 30.95, y: -13.47}, \
+      orientation: {w: 1.0}}}'
+-->
+<launch>
+  <arg name="rgb_topic" default="/cam2/rgb"/>
+  <arg name="cmd_vel_topic" default="/cmd_vel"/>
+  <arg name="checkpoint" default="$(env VLN_ROOT)/outputs/segmentation_baseline/best_model.pt"/>
+  <arg name="navigation_config" default="$(env VLN_ROOT)/configs/navigation_label_map.json"/>
+  <arg name="device" default="cuda"/>
+
+  <!-- Planning -->
+  <arg name="obstacle_threshold" default="250"/>
+  <arg name="max_rate_hz" default="10.0"/>
+  <arg name="plan_downsample" default="4"/>
+
+  <!-- Control -->
+  <arg name="publish_rate_hz" default="20.0"/>
+  <arg name="forward_speed" default="0.5"/>
+  <arg name="max_angular" default="0.8"/>
+  <arg name="heading_gain" default="2.0"/>
+  <arg name="stop_on_stale_sec" default="1.0"/>
+
+  <!-- Goal input (optional) -->
+  <arg name="goal_topic" default="/reactive_driver/goal"/>
+  <arg name="goal_frame" default="odom"/>
+  <arg name="camera_hfov_deg" default="105.0"/>
+  <arg name="goal_reached_dist" default="1.0"/>
+
+  <node pkg="nav_bridge" type="reactive_driver_node.py" name="reactive_driver" output="screen">
+    <param name="rgb_topic" value="$(arg rgb_topic)"/>
+    <param name="cmd_vel_topic" value="$(arg cmd_vel_topic)"/>
+    <param name="checkpoint" value="$(arg checkpoint)"/>
+    <param name="navigation_config" value="$(arg navigation_config)"/>
+    <param name="device" value="$(arg device)"/>
+
+    <param name="obstacle_threshold" value="$(arg obstacle_threshold)"/>
+    <param name="max_rate_hz" value="$(arg max_rate_hz)"/>
+    <param name="plan_downsample" value="$(arg plan_downsample)"/>
+
+    <param name="publish_rate_hz" value="$(arg publish_rate_hz)"/>
+    <param name="forward_speed" value="$(arg forward_speed)"/>
+    <param name="max_angular" value="$(arg max_angular)"/>
+    <param name="heading_gain" value="$(arg heading_gain)"/>
+    <param name="stop_on_stale_sec" value="$(arg stop_on_stale_sec)"/>
+
+    <param name="goal_topic" value="$(arg goal_topic)"/>
+    <param name="goal_frame" value="$(arg goal_frame)"/>
+    <param name="camera_hfov_deg" value="$(arg camera_hfov_deg)"/>
+    <param name="goal_reached_dist" value="$(arg goal_reached_dist)"/>
+  </node>
+</launch>

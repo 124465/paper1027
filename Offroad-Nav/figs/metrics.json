@@ -1,0 +1,1067 @@
+{
+  "easy": {
+    "10": {
+      "n_runs": 10,
+      "n_success": 10,
+      "SR": 1.0,
+      "SPL": 0.8686,
+      "DR_mean": 0.944,
+      "DR_std": 0.02,
+      "final_error_mean_m": 0.703,
+      "final_error_std_m": 0.252,
+      "path_length_mean_m": 14.31,
+      "path_length_std_m": 0.73,
+      "duration_mean_s": 63.7,
+      "runs": [
+        {
+          "file": "mono_easy_run001.csv",
+          "success": true,
+          "final_error_m": 0.912,
+          "path_length_m": 13.31,
+          "straight_dist_m": 12.4,
+          "spl": 0.9315,
+          "dr": 0.927,
+          "duration_s": 55.1
+        },
+        {
+          "file": "mono_easy_run002.csv",
+          "success": true,
+          "final_error_m": 0.984,
+          "path_length_m": 13.74,
+          "straight_dist_m": 12.4,
+          "spl": 0.9024,
+          "dr": 0.921,
+          "duration_s": 60.5
+        },
+        {
+          "file": "mono_easy_run003.csv",
+          "success": true,
+          "final_error_m": 0.485,
+          "path_length_m": 14.57,
+          "straight_dist_m": 12.4,
+          "spl": 0.8513,
+          "dr": 0.961,
+          "duration_s": 64.4
+        },
+        {
+          "file": "mono_easy_run004.csv",
+          "success": true,
+          "final_error_m": 0.732,
+          "path_length_m": 14.43,
+          "straight_dist_m": 12.4,
+          "spl": 0.8592,
+          "dr": 0.941,
+          "duration_s": 66.9
+        },
+        {
+          "file": "mono_easy_run005.csv",
+          "success": true,
+          "final_error_m": 0.774,
+          "path_length_m": 14.73,
+          "straight_dist_m": 12.4,
+          "spl": 0.8419,
+          "dr": 0.938,
+          "duration_s": 68.0
+        },
+        {
+          "file": "mono_easy_run006.csv",
+          "success": true,
+          "final_error_m": 0.683,
+          "path_length_m": 14.8,
+          "straight_dist_m": 12.4,
+          "spl": 0.8379,
+          "dr": 0.945,
+          "duration_s": 67.6
+        },
+        {
+          "file": "mono_easy_run007.csv",
+          "success": true,
+          "final_error_m": 0.609,
+          "path_length_m": 13.78,
+          "straight_dist_m": 12.4,
+          "spl": 0.9,
+          "dr": 0.951,
+          "duration_s": 57.1
+        },
+        {
+          "file": "mono_easy_run008.csv",
+          "success": true,
+          "final_error_m": 0.853,
+          "path_length_m": 14.22,
+          "straight_dist_m": 12.4,
+          "spl": 0.8719,
+          "dr": 0.931,
+          "duration_s": 63.4
+        },
+        {
+          "file": "mono_easy_run009.csv",
+          "success": true,
+          "final_error_m": 0.084,
+          "path_length_m": 15.97,
+          "straight_dist_m": 12.4,
+          "spl": 0.7765,
+          "dr": 0.994,
+          "duration_s": 74.9
+        },
+        {
+          "file": "mono_easy_run010.csv",
+          "success": true,
+          "final_error_m": 0.917,
+          "path_length_m": 13.58,
+          "straight_dist_m": 12.4,
+          "spl": 0.9135,
+          "dr": 0.926,
+          "duration_s": 59.3
+        }
+      ]
+    },
+    "20": {
+      "n_runs": 10,
+      "n_success": 8,
+      "SR": 0.8,
+      "SPL": 0.6894,
+      "DR_mean": 0.896,
+      "DR_std": 0.163,
+      "final_error_mean_m": 2.542,
+      "final_error_std_m": 3.983,
+      "path_length_mean_m": 25.72,
+      "path_length_std_m": 5.22,
+      "duration_mean_s": 83.1,
+      "runs": [
+        {
+          "file": "mono_easy_run001.csv",
+          "success": true,
+          "final_error_m": 0.331,
+          "path_length_m": 30.25,
+          "straight_dist_m": 24.38,
+          "spl": 0.8057,
+          "dr": 0.986,
+          "duration_s": 141.9
+        },
+        {
+          "file": "mono_easy_run002.csv",
+          "success": true,
+          "final_error_m": 0.569,
+          "path_length_m": 27.84,
+          "straight_dist_m": 24.38,
+          "spl": 0.8756,
+          "dr": 0.977,
+          "duration_s": 82.3
+        },
+        {
+          "file": "mono_easy_run003.csv",
+          "success": true,
+          "final_error_m": 0.348,
+          "path_length_m": 28.62,
+          "straight_dist_m": 24.38,
+          "spl": 0.8517,
+          "dr": 0.986,
+          "duration_s": 89.2
+        },
+        {
+          "file": "mono_easy_run004.csv",
+          "success": false,
+          "final_error_m": 10.22,
+          "path_length_m": 15.71,
+          "straight_dist_m": 24.38,
+          "spl": 0.0,
+          "dr": 0.581,
+          "duration_s": 49.7
+        },
+        {
+          "file": "mono_easy_run005.csv",
+          "success": true,
+          "final_error_m": 0.694,
+          "path_length_m": 27.69,
+          "straight_dist_m": 24.38,
+          "spl": 0.8805,
+          "dr": 0.972,
+          "duration_s": 84.0
+        },
+        {
+          "file": "mono_easy_run006.csv",
+          "success": true,
+          "final_error_m": 0.534,
+          "path_length_m": 28.07,
+          "straight_dist_m": 24.38,
+          "spl": 0.8685,
+          "dr": 0.978,
+          "duration_s": 85.2
+        },
+        {
+          "file": "mono_easy_run007.csv",
+          "success": false,
+          "final_error_m": 10.778,
+          "path_length_m": 15.06,
+          "straight_dist_m": 24.38,
+          "spl": 0.0,
+          "dr": 0.558,
+          "duration_s": 45.0
+        },
+        {
+          "file": "mono_easy_run008.csv",
+          "success": true,
+          "final_error_m": 0.826,
+          "path_length_m": 27.79,
+          "straight_dist_m": 24.38,
+          "spl": 0.877,
+          "dr": 0.966,
+          "duration_s": 83.2
+        },
+        {
+          "file": "mono_easy_run009.csv",
+          "success": true,
+          "final_error_m": 0.666,
+          "path_length_m": 27.83,
+          "straight_dist_m": 24.38,
+          "spl": 0.876,
+          "dr": 0.973,
+          "duration_s": 84.8
+        },
+        {
+          "file": "mono_easy_run010.csv",
+          "success": true,
+          "final_error_m": 0.453,
+          "path_length_m": 28.36,
+          "straight_dist_m": 24.38,
+          "spl": 0.8594,
+          "dr": 0.981,
+          "duration_s": 85.7
+        }
+      ]
+    },
+    "30": {
+      "n_runs": 10,
+      "n_success": 10,
+      "SR": 1.0,
+      "SPL": 0.7668,
+      "DR_mean": 0.994,
+      "DR_std": 0.007,
+      "final_error_mean_m": 0.219,
+      "final_error_std_m": 0.22,
+      "path_length_mean_m": 44.06,
+      "path_length_std_m": 1.31,
+      "duration_mean_s": 134.2,
+      "runs": [
+        {
+          "file": "mono_easy_run001.csv",
+          "success": true,
+          "final_error_m": 0.099,
+          "path_length_m": 46.21,
+          "straight_dist_m": 33.75,
+          "spl": 0.7304,
+          "dr": 0.998,
+          "duration_s": 145.2
+        },
+        {
+          "file": "mono_easy_run002.csv",
+          "success": true,
+          "final_error_m": 0.208,
+          "path_length_m": 44.19,
+          "straight_dist_m": 33.75,
+          "spl": 0.7639,
+          "dr": 0.994,
+          "duration_s": 136.9
+        },
+        {
+          "file": "mono_easy_run003.csv",
+          "success": true,
+          "final_error_m": 0.139,
+          "path_length_m": 43.39,
+          "straight_dist_m": 33.75,
+          "spl": 0.778,
+          "dr": 0.996,
+          "duration_s": 130.9
+        },
+        {
+          "file": "mono_easy_run004.csv",
+          "success": true,
+          "final_error_m": 0.122,
+          "path_length_m": 45.02,
+          "straight_dist_m": 33.75,
+          "spl": 0.7498,
+          "dr": 0.998,
+          "duration_s": 144.6
+        },
+        {
+          "file": "mono_easy_run005.csv",
+          "success": true,
+          "final_error_m": 0.025,
+          "path_length_m": 46.21,
+          "straight_dist_m": 33.75,
+          "spl": 0.7305,
+          "dr": 0.999,
+          "duration_s": 147.8
+        },
+        {
+          "file": "mono_easy_run006.csv",
+          "success": true,
+          "final_error_m": 0.004,
+          "path_length_m": 43.66,
+          "straight_dist_m": 33.75,
+          "spl": 0.7731,
+          "dr": 1.0,
+          "duration_s": 130.2
+        },
+        {
+          "file": "mono_easy_run007.csv",
+          "success": true,
+          "final_error_m": 0.325,
+          "path_length_m": 43.1,
+          "straight_dist_m": 33.75,
+          "spl": 0.7831,
+          "dr": 0.99,
+          "duration_s": 121.0
+        },
+        {
+          "file": "mono_easy_run008.csv",
+          "success": true,
+          "final_error_m": 0.582,
+          "path_length_m": 43.08,
+          "straight_dist_m": 33.75,
+          "spl": 0.7835,
+          "dr": 0.983,
+          "duration_s": 126.7
+        },
+        {
+          "file": "mono_easy_run009.csv",
+          "success": true,
+          "final_error_m": 0.034,
+          "path_length_m": 43.76,
+          "straight_dist_m": 33.75,
+          "spl": 0.7713,
+          "dr": 1.0,
+          "duration_s": 131.8
+        },
+        {
+          "file": "mono_easy_run010.csv",
+          "success": true,
+          "final_error_m": 0.656,
+          "path_length_m": 41.97,
+          "straight_dist_m": 33.75,
+          "spl": 0.8043,
+          "dr": 0.981,
+          "duration_s": 126.5
+        }
+      ]
+    },
+    "aggregate": {
+      "n_runs": 30,
+      "n_success": 28,
+      "SR": 0.933,
+      "SPL": 0.7749,
+      "final_error_mean_m": 1.155,
+      "path_length_mean_m": 28.03
+    }
+  },
+  "medium": {
+    "10": {
+      "n_runs": 10,
+      "n_success": 10,
+      "SR": 1.0,
+      "SPL": 0.615,
+      "DR_mean": 0.997,
+      "DR_std": 0.002,
+      "final_error_mean_m": 0.079,
+      "final_error_std_m": 0.026,
+      "path_length_mean_m": 21.13,
+      "path_length_std_m": 4.51,
+      "duration_mean_s": 87.7,
+      "runs": [
+        {
+          "file": "mono_medium_run001.csv",
+          "success": true,
+          "final_error_m": 0.045,
+          "path_length_m": 25.03,
+          "straight_dist_m": 12.4,
+          "spl": 0.4955,
+          "dr": 0.999,
+          "duration_s": 108.5
+        },
+        {
+          "file": "mono_medium_run002.csv",
+          "success": true,
+          "final_error_m": 0.077,
+          "path_length_m": 16.72,
+          "straight_dist_m": 12.4,
+          "spl": 0.7418,
+          "dr": 0.996,
+          "duration_s": 58.9
+        },
+        {
+          "file": "mono_medium_run003.csv",
+          "success": true,
+          "final_error_m": 0.066,
+          "path_length_m": 25.73,
+          "straight_dist_m": 12.4,
+          "spl": 0.4821,
+          "dr": 1.0,
+          "duration_s": 114.5
+        },
+        {
+          "file": "mono_medium_run004.csv",
+          "success": true,
+          "final_error_m": 0.1,
+          "path_length_m": 25.68,
+          "straight_dist_m": 12.4,
+          "spl": 0.483,
+          "dr": 0.997,
+          "duration_s": 114.7
+        },
+        {
+          "file": "mono_medium_run005.csv",
+          "success": true,
+          "final_error_m": 0.113,
+          "path_length_m": 16.71,
+          "straight_dist_m": 12.4,
+          "spl": 0.7421,
+          "dr": 0.995,
+          "duration_s": 58.0
+        },
+        {
+          "file": "mono_medium_run006.csv",
+          "success": true,
+          "final_error_m": 0.098,
+          "path_length_m": 25.59,
+          "straight_dist_m": 12.4,
+          "spl": 0.4847,
+          "dr": 0.995,
+          "duration_s": 114.1
+        },
+        {
+          "file": "mono_medium_run007.csv",
+          "success": true,
+          "final_error_m": 0.061,
+          "path_length_m": 16.74,
+          "straight_dist_m": 12.4,
+          "spl": 0.7409,
+          "dr": 0.997,
+          "duration_s": 59.6
+        },
+        {
+          "file": "mono_medium_run008.csv",
+          "success": true,
+          "final_error_m": 0.105,
+          "path_length_m": 16.86,
+          "straight_dist_m": 12.4,
+          "spl": 0.7356,
+          "dr": 0.995,
+          "duration_s": 61.7
+        },
+        {
+          "file": "mono_medium_run009.csv",
+          "success": true,
+          "final_error_m": 0.029,
+          "path_length_m": 26.13,
+          "straight_dist_m": 12.4,
+          "spl": 0.4746,
+          "dr": 0.999,
+          "duration_s": 116.1
+        },
+        {
+          "file": "mono_medium_run010.csv",
+          "success": true,
+          "final_error_m": 0.093,
+          "path_length_m": 16.1,
+          "straight_dist_m": 12.4,
+          "spl": 0.7701,
+          "dr": 0.995,
+          "duration_s": 70.5
+        }
+      ]
+    },
+    "20": {
+      "n_runs": 10,
+      "n_success": 7,
+      "SR": 0.7,
+      "SPL": 0.513,
+      "DR_mean": 0.828,
+      "DR_std": 0.272,
+      "final_error_mean_m": 4.235,
+      "final_error_std_m": 6.614,
+      "path_length_mean_m": 28.63,
+      "path_length_std_m": 8.54,
+      "duration_mean_s": 101.8,
+      "runs": [
+        {
+          "file": "mono_medium_run001.csv",
+          "success": false,
+          "final_error_m": 11.52,
+          "path_length_m": 20.46,
+          "straight_dist_m": 24.38,
+          "spl": 0.0,
+          "dr": 0.528,
+          "duration_s": 54.7
+        },
+        {
+          "file": "mono_medium_run002.csv",
+          "success": false,
+          "final_error_m": 11.389,
+          "path_length_m": 24.3,
+          "straight_dist_m": 24.38,
+          "spl": 0.0,
+          "dr": 0.533,
+          "duration_s": 130.1
+        },
+        {
+          "file": "mono_medium_run003.csv",
+          "success": true,
+          "final_error_m": 0.085,
+          "path_length_m": 31.99,
+          "straight_dist_m": 24.38,
+          "spl": 0.762,
+          "dr": 0.998,
+          "duration_s": 96.0
+        },
+        {
+          "file": "mono_medium_run004.csv",
+          "success": true,
+          "final_error_m": 0.082,
+          "path_length_m": 31.9,
+          "straight_dist_m": 24.38,
+          "spl": 0.7641,
+          "dr": 0.999,
+          "duration_s": 97.2
+        },
+        {
+          "file": "mono_medium_run005.csv",
+          "success": true,
+          "final_error_m": 0.093,
+          "path_length_m": 31.93,
+          "straight_dist_m": 24.38,
+          "spl": 0.7633,
+          "dr": 0.999,
+          "duration_s": 99.5
+        },
+        {
+          "file": "mono_medium_run006.csv",
+          "success": true,
+          "final_error_m": 0.133,
+          "path_length_m": 36.21,
+          "straight_dist_m": 24.38,
+          "spl": 0.6732,
+          "dr": 0.996,
+          "duration_s": 165.8
+        },
+        {
+          "file": "mono_medium_run007.csv",
+          "success": true,
+          "final_error_m": 0.099,
+          "path_length_m": 31.96,
+          "straight_dist_m": 24.38,
+          "spl": 0.7627,
+          "dr": 0.998,
+          "duration_s": 96.0
+        },
+        {
+          "file": "mono_medium_run008.csv",
+          "success": true,
+          "final_error_m": 0.008,
+          "path_length_m": 38.06,
+          "straight_dist_m": 24.38,
+          "spl": 0.6405,
+          "dr": 1.0,
+          "duration_s": 139.8
+        },
+        {
+          "file": "mono_medium_run009.csv",
+          "success": true,
+          "final_error_m": 0.115,
+          "path_length_m": 31.92,
+          "straight_dist_m": 24.38,
+          "spl": 0.7638,
+          "dr": 0.999,
+          "duration_s": 97.9
+        },
+        {
+          "file": "mono_medium_run010.csv",
+          "success": false,
+          "final_error_m": 18.822,
+          "path_length_m": 7.6,
+          "straight_dist_m": 24.38,
+          "spl": 0.0,
+          "dr": 0.228,
+          "duration_s": 41.0
+        }
+      ]
+    },
+    "30": {
+      "n_runs": 10,
+      "n_success": 1,
+      "SR": 0.1,
+      "SPL": 0.0842,
+      "DR_mean": 0.584,
+      "DR_std": 0.24,
+      "final_error_mean_m": 16.666,
+      "final_error_std_m": 8.355,
+      "path_length_mean_m": 42.0,
+      "path_length_std_m": 19.04,
+      "duration_mean_s": 126.7,
+      "runs": [
+        {
+          "file": "mono_medium_run001.csv",
+          "success": false,
+          "final_error_m": 7.444,
+          "path_length_m": 30.49,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.78,
+          "duration_s": 81.5
+        },
+        {
+          "file": "mono_medium_run002.csv",
+          "success": false,
+          "final_error_m": 28.321,
+          "path_length_m": 7.7,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.161,
+          "duration_s": 35.6
+        },
+        {
+          "file": "mono_medium_run003.csv",
+          "success": false,
+          "final_error_m": 15.835,
+          "path_length_m": 57.59,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.647,
+          "duration_s": 165.4
+        },
+        {
+          "file": "mono_medium_run004.csv",
+          "success": false,
+          "final_error_m": 28.139,
+          "path_length_m": 8.21,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.166,
+          "duration_s": 35.4
+        },
+        {
+          "file": "mono_medium_run005.csv",
+          "success": false,
+          "final_error_m": 14.081,
+          "path_length_m": 59.56,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.63,
+          "duration_s": 165.9
+        },
+        {
+          "file": "mono_medium_run006.csv",
+          "success": false,
+          "final_error_m": 17.169,
+          "path_length_m": 52.48,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.605,
+          "duration_s": 165.9
+        },
+        {
+          "file": "mono_medium_run007.csv",
+          "success": false,
+          "final_error_m": 13.814,
+          "path_length_m": 58.37,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.63,
+          "duration_s": 166.2
+        },
+        {
+          "file": "mono_medium_run008.csv",
+          "success": false,
+          "final_error_m": 17.449,
+          "path_length_m": 55.1,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.635,
+          "duration_s": 166.3
+        },
+        {
+          "file": "mono_medium_run009.csv",
+          "success": false,
+          "final_error_m": 24.235,
+          "path_length_m": 50.46,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.591,
+          "duration_s": 157.3
+        },
+        {
+          "file": "mono_medium_run010.csv",
+          "success": true,
+          "final_error_m": 0.175,
+          "path_length_m": 40.08,
+          "straight_dist_m": 33.75,
+          "spl": 0.8422,
+          "dr": 0.998,
+          "duration_s": 127.2
+        }
+      ]
+    },
+    "aggregate": {
+      "n_runs": 30,
+      "n_success": 18,
+      "SR": 0.6,
+      "SPL": 0.4041,
+      "final_error_mean_m": 6.993,
+      "path_length_mean_m": 30.59
+    }
+  },
+  "hard": {
+    "10": {
+      "n_runs": 10,
+      "n_success": 8,
+      "SR": 0.8,
+      "SPL": 0.6141,
+      "DR_mean": 0.888,
+      "DR_std": 0.219,
+      "final_error_mean_m": 1.461,
+      "final_error_std_m": 2.683,
+      "path_length_mean_m": 17.64,
+      "path_length_std_m": 10.88,
+      "duration_mean_s": 59.4,
+      "runs": [
+        {
+          "file": "mono_hard_run001.csv",
+          "success": true,
+          "final_error_m": 0.08,
+          "path_length_m": 14.17,
+          "straight_dist_m": 12.4,
+          "spl": 0.8754,
+          "dr": 0.998,
+          "duration_s": 44.8
+        },
+        {
+          "file": "mono_hard_run002.csv",
+          "success": true,
+          "final_error_m": 0.156,
+          "path_length_m": 15.26,
+          "straight_dist_m": 12.4,
+          "spl": 0.8127,
+          "dr": 0.997,
+          "duration_s": 59.2
+        },
+        {
+          "file": "mono_hard_run003.csv",
+          "success": true,
+          "final_error_m": 0.106,
+          "path_length_m": 14.32,
+          "straight_dist_m": 12.4,
+          "spl": 0.8659,
+          "dr": 0.997,
+          "duration_s": 46.6
+        },
+        {
+          "file": "mono_hard_run004.csv",
+          "success": true,
+          "final_error_m": 0.085,
+          "path_length_m": 15.04,
+          "straight_dist_m": 12.4,
+          "spl": 0.8246,
+          "dr": 0.998,
+          "duration_s": 45.9
+        },
+        {
+          "file": "mono_hard_run005.csv",
+          "success": false,
+          "final_error_m": 6.828,
+          "path_length_m": 15.38,
+          "straight_dist_m": 12.4,
+          "spl": 0.0,
+          "dr": 0.449,
+          "duration_s": 57.6
+        },
+        {
+          "file": "mono_hard_run006.csv",
+          "success": true,
+          "final_error_m": 0.113,
+          "path_length_m": 14.52,
+          "straight_dist_m": 12.4,
+          "spl": 0.8543,
+          "dr": 0.998,
+          "duration_s": 42.9
+        },
+        {
+          "file": "mono_hard_run007.csv",
+          "success": true,
+          "final_error_m": 0.154,
+          "path_length_m": 15.12,
+          "straight_dist_m": 12.4,
+          "spl": 0.8202,
+          "dr": 0.997,
+          "duration_s": 62.9
+        },
+        {
+          "file": "mono_hard_run008.csv",
+          "success": true,
+          "final_error_m": 0.123,
+          "path_length_m": 14.8,
+          "straight_dist_m": 12.4,
+          "spl": 0.8381,
+          "dr": 0.997,
+          "duration_s": 48.9
+        },
+        {
+          "file": "mono_hard_run009.csv",
+          "success": true,
+          "final_error_m": 0.139,
+          "path_length_m": 49.69,
+          "straight_dist_m": 12.4,
+          "spl": 0.2496,
+          "dr": 0.996,
+          "duration_s": 153.7
+        },
+        {
+          "file": "mono_hard_run010.csv",
+          "success": false,
+          "final_error_m": 6.825,
+          "path_length_m": 8.05,
+          "straight_dist_m": 12.4,
+          "spl": 0.0,
+          "dr": 0.45,
+          "duration_s": 31.4
+        }
+      ]
+    },
+    "20": {
+      "n_runs": 10,
+      "n_success": 6,
+      "SR": 0.6,
+      "SPL": 0.2481,
+      "DR_mean": 0.72,
+      "DR_std": 0.402,
+      "final_error_mean_m": 6.906,
+      "final_error_std_m": 9.758,
+      "path_length_mean_m": 48.24,
+      "path_length_std_m": 24.37,
+      "duration_mean_s": 128.9,
+      "runs": [
+        {
+          "file": "mono_hard_run001.csv",
+          "success": true,
+          "final_error_m": 0.596,
+          "path_length_m": 51.63,
+          "straight_dist_m": 24.38,
+          "spl": 0.4722,
+          "dr": 0.997,
+          "duration_s": 174.8
+        },
+        {
+          "file": "mono_hard_run002.csv",
+          "success": true,
+          "final_error_m": 0.149,
+          "path_length_m": 59.95,
+          "straight_dist_m": 24.38,
+          "spl": 0.4066,
+          "dr": 0.994,
+          "duration_s": 157.5
+        },
+        {
+          "file": "mono_hard_run003.csv",
+          "success": true,
+          "final_error_m": 0.201,
+          "path_length_m": 60.65,
+          "straight_dist_m": 24.38,
+          "spl": 0.4019,
+          "dr": 0.994,
+          "duration_s": 157.8
+        },
+        {
+          "file": "mono_hard_run004.csv",
+          "success": false,
+          "final_error_m": 15.221,
+          "path_length_m": 59.2,
+          "straight_dist_m": 24.38,
+          "spl": 0.0,
+          "dr": 0.376,
+          "duration_s": 165.5
+        },
+        {
+          "file": "mono_hard_run005.csv",
+          "success": true,
+          "final_error_m": 0.572,
+          "path_length_m": 59.94,
+          "straight_dist_m": 24.38,
+          "spl": 0.4067,
+          "dr": 0.978,
+          "duration_s": 150.3
+        },
+        {
+          "file": "mono_hard_run006.csv",
+          "success": false,
+          "final_error_m": 24.401,
+          "path_length_m": 0.08,
+          "straight_dist_m": 24.38,
+          "spl": 0.0,
+          "dr": 0.0,
+          "duration_s": 6.0
+        },
+        {
+          "file": "mono_hard_run007.csv",
+          "success": false,
+          "final_error_m": 24.401,
+          "path_length_m": 0.08,
+          "straight_dist_m": 24.38,
+          "spl": 0.0,
+          "dr": 0.0,
+          "duration_s": 4.2
+        },
+        {
+          "file": "mono_hard_run008.csv",
+          "success": false,
+          "final_error_m": 2.238,
+          "path_length_m": 67.97,
+          "straight_dist_m": 24.38,
+          "spl": 0.0,
+          "dr": 0.908,
+          "duration_s": 158.1
+        },
+        {
+          "file": "mono_hard_run009.csv",
+          "success": true,
+          "final_error_m": 0.418,
+          "path_length_m": 61.13,
+          "straight_dist_m": 24.38,
+          "spl": 0.3988,
+          "dr": 0.985,
+          "duration_s": 157.0
+        },
+        {
+          "file": "mono_hard_run010.csv",
+          "success": true,
+          "final_error_m": 0.864,
+          "path_length_m": 61.82,
+          "straight_dist_m": 24.38,
+          "spl": 0.3943,
+          "dr": 0.965,
+          "duration_s": 157.8
+        }
+      ]
+    },
+    "30": {
+      "n_runs": 10,
+      "n_success": 7,
+      "SR": 0.7,
+      "SPL": 0.4557,
+      "DR_mean": 0.919,
+      "DR_std": 0.122,
+      "final_error_mean_m": 4.456,
+      "final_error_std_m": 7.253,
+      "path_length_mean_m": 56.02,
+      "path_length_std_m": 7.19,
+      "duration_mean_s": 140.3,
+      "runs": [
+        {
+          "file": "mono_hard_run001.csv",
+          "success": true,
+          "final_error_m": 0.116,
+          "path_length_m": 49.39,
+          "straight_dist_m": 33.75,
+          "spl": 0.6834,
+          "dr": 0.998,
+          "duration_s": 116.0
+        },
+        {
+          "file": "mono_hard_run002.csv",
+          "success": true,
+          "final_error_m": 0.119,
+          "path_length_m": 48.76,
+          "straight_dist_m": 33.75,
+          "spl": 0.6923,
+          "dr": 0.998,
+          "duration_s": 118.5
+        },
+        {
+          "file": "mono_hard_run003.csv",
+          "success": false,
+          "final_error_m": 18.851,
+          "path_length_m": 62.73,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.709,
+          "duration_s": 165.4
+        },
+        {
+          "file": "mono_hard_run004.csv",
+          "success": true,
+          "final_error_m": 0.142,
+          "path_length_m": 58.3,
+          "straight_dist_m": 33.75,
+          "spl": 0.579,
+          "dr": 0.997,
+          "duration_s": 137.7
+        },
+        {
+          "file": "mono_hard_run005.csv",
+          "success": true,
+          "final_error_m": 0.109,
+          "path_length_m": 57.74,
+          "straight_dist_m": 33.75,
+          "spl": 0.5845,
+          "dr": 0.998,
+          "duration_s": 158.8
+        },
+        {
+          "file": "mono_hard_run006.csv",
+          "success": true,
+          "final_error_m": 0.151,
+          "path_length_m": 50.54,
+          "straight_dist_m": 33.75,
+          "spl": 0.6679,
+          "dr": 0.997,
+          "duration_s": 127.1
+        },
+        {
+          "file": "mono_hard_run007.csv",
+          "success": false,
+          "final_error_m": 6.892,
+          "path_length_m": 71.34,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.796,
+          "duration_s": 166.0
+        },
+        {
+          "file": "mono_hard_run008.csv",
+          "success": true,
+          "final_error_m": 0.141,
+          "path_length_m": 50.54,
+          "straight_dist_m": 33.75,
+          "spl": 0.6679,
+          "dr": 0.998,
+          "duration_s": 114.3
+        },
+        {
+          "file": "mono_hard_run009.csv",
+          "success": false,
+          "final_error_m": 17.935,
+          "path_length_m": 61.42,
+          "straight_dist_m": 33.75,
+          "spl": 0.0,
+          "dr": 0.706,
+          "duration_s": 165.5
+        },
+        {
+          "file": "mono_hard_run010.csv",
+          "success": true,
+          "final_error_m": 0.102,
+          "path_length_m": 49.45,
+          "straight_dist_m": 33.75,
+          "spl": 0.6825,
+          "dr": 0.998,
+          "duration_s": 133.9
+        }
+      ]
+    },
+    "aggregate": {
+      "n_runs": 30,
+      "n_success": 21,
+      "SR": 0.7,
+      "SPL": 0.4393,
+      "final_error_mean_m": 4.274,
+      "path_length_mean_m": 40.63
+    }
+  }
+}

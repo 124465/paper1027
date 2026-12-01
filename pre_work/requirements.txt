@@ -1,0 +1,25 @@
+# ---- 核心 ----
+torch>=2.0
+torchvision>=0.15
+numpy>=1.24
+pillow>=10.0
+opencv-python>=4.8
+
+# ---- 训练/评估 ----
+tqdm>=4.66
+matplotlib>=3.7
+scikit-learn>=1.3        # predict_and_plan.py 的 RANSACRegressor
+scipy>=1.10              # 深度/坡度滤波
+
+# ---- 可选：VLM 字幕与数据增强 ----
+# 仅 scripts/generate_caption.py 和 generate_augmented.py 需要
+transformers>=4.40
+diffusers>=0.25
+accelerate>=0.28
+
+# ---- Offroad-Nav 接入 ----
+# 从 USD 阶段读取相机内参（替代缺失的 /cam2/camera_info）
+usd-core>=23.11
+
+# ---- ROS 运行时（仅 bridge_node.py 需要，随 ROS Noetic 提供）----
+# rospy, cv_bridge, sensor_msgs, message_filters, std_msgs

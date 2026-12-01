@@ -1,0 +1,45 @@
+# ---- 论文与参考资料（不上传）----
+paper/
+papers/
+
+# ---- 大型二进制/资源文件（体积 >10MB，按约定不纳入仓库）----
+# 各子目录自带的 .gitignore 已排除 isaac/、data/、outputs/ 等大目录。
+# 下面由脚本追加被剔除的 >10MB 文件路径。
+
+# 以下为 >10MB 的文件，按约定排除：
+Offroad-Nav/mono_depth/src/depth_rescaling/VINS-Mono/support_files/brief_k10L6.bin
+Offroad-Nav/terrain.generator/data/Bush_obj/Bush.obj
+Offroad-Nav/mono_depth/src/depth_rescaling/src/depth_estimation/depth_models/depth_anything_trt/trt_engines/depth_anything_v2_vits_364_644_fp16.trt
+Offroad-Nav/terrain.generator/data/textures/forest_floor_rough_8k.exr
+Offroad-Nav/terrain.generator/data/textures/forest_floor_nor_gl_8k.exr
+Offroad-Nav/terrain.generator/data/Holly/Holly.usd
+Offroad-Nav/terrain.generator/data/Norway_Spruce/Norway_Spruce.usd
+Offroad-Nav/terrain.generator/data/Gray_Birch/Gray_Birch.usd
+Offroad-Nav/terrain.generator/data/Bush_obj/Bush.usd
+Offroad-Nav/terrain.generator/data/textures/moss rock 13_normal (4096).png
+Offroad-Nav/terrain.generator/data/Rock_obj/textures/moss rock 13_normal (4096).png
+Offroad-Nav/terrain.generator/data/textures/moss rock 10_normal (4096).png
+Offroad-Nav/terrain.generator/data/Rock_obj/textures/moss rock 10_normal (4096).png
+Offroad-Nav/terrain.generator/data/Yew/Yew.usd
+Offroad-Nav/figs/videos/nav_medium.mp4
+Offroad-Nav/terrain.generator/data/textures/moss rock 09_normal (4096).png
+Offroad-Nav/terrain.generator/data/Rock_obj/textures/moss rock 09_normal (4096).png
+Offroad-Nav/terrain.generator/data/textures/moss rock 14_normal (4096).png
+Offroad-Nav/terrain.generator/data/Rock_obj/textures/moss rock 14_normal (4096).png
+Offroad-Nav/terrain.generator/data/textures/moss rock 08 normal (4096).png
+Offroad-Nav/terrain.generator/data/Rock_obj/textures/moss rock 08 normal (4096).png
+Offroad-Nav/terrain.generator/data/Grass_Short_B/materials/textures/lawngrass_a_basecolor.png
+Offroad-Nav/terrain.generator/data/textures/moss rock 12_normal (4096).png
+Offroad-Nav/terrain.generator/data/Rock_obj/textures/moss rock 12_normal (4096).png
+Offroad-Nav/terrain.generator/data/textures/moss rock 11_normal (4096).png
+Offroad-Nav/terrain.generator/data/Rock_obj/textures/moss rock 11_normal (4096).png
+Offroad-Nav/nav_stack/src/Barakuda/dlio/doc/gif/aggressive.gif
+Offroad-Nav/nav_stack/src/Barakuda/zed-ros-wrapper/zed-ros-interfaces/meshes/zedx.stl
+Offroad-Nav/nav_stack/src/Barakuda/zed-ros-wrapper/zed-ros-interfaces/meshes/zedxm.stl
+Offroad-Nav/terrain.generator/data/Holly/Trees/materials/textures/bark3_basecolor.png
+Offroad-Nav/terrain.generator/data/textures/Steinwurzel_Albedo.tif
+Offroad-Nav/terrain.generator/data/Holly/Trees/materials/textures/bark3_normal.png
+Offroad-Nav/terrain.generator/data/textures/Steinwurzel_Normal.tif
+
+# 本地符号链接（指向被忽略的 isaac）
+Offroad-Nav/assets/isaac

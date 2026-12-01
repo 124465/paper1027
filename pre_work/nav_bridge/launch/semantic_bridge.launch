@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<!--
+  nav_bridge: semantic cost -> point cloud for Offroad-Nav.
+
+  Publishes /semantic_costmap/points (PointCloud2, xyz + rgb) which is consumed
+  by elevation_mapping_cupy through barakuda_bringup's config/vln profile.
+
+  Usage:
+    roslaunch nav_bridge semantic_bridge.launch
+    roslaunch nav_bridge semantic_bridge.launch checkpoint:=/abs/path/best_model.pt
+-->
+<launch>
+  <arg name="rgb_topic" default="/cam2/rgb"/>
+  <!--
+    Isaac emits the centre camera depth on /cam2/disp (images/depth or
+    stereo-derived). The bridge needs a 32FC1 metric depth map. Both are
+    valid inputs; pick whichever the current stage publishes.
+  -->
+  <arg name="depth_topic" default="/cam2/disp"/>
+  <arg name="camera_info_topic" default="/cam2/camera_info"/>
+  <arg name="output_topic" default="/semantic_costmap/points"/>
+
+  <!-- VLN_ROOT must point at the checkout of this repo, e.g.
+       export VLN_ROOT=$HOME/pre_work -->
+  <arg name="checkpoint" default="$(env VLN_ROOT)/outputs/segmentation_baseline/best_model.pt"/>
+  <arg name="navigation_config" default="$(env VLN_ROOT)/configs/navigation_label_map.json"/>
+  <arg name="device" default="cuda"/>
+
+  <!-- Data reduction / filtering. stride=2 keeps ~94k points per 550x688 frame. -->
+  <arg name="stride" default="2"/>
+  <arg name="min_depth" default="0.1"/>
+  <arg name="max_depth" default="20.0"/>
+  <arg name="drop_ceiling" default="2.0"/>
+  <arg name="max_rate_hz" default="10.0"/>
+  <arg name="min_points" default="100"/>
+
+  <!-- Intrinsics source. Isaac's SensorGraph publishes NO /cam2/camera_info, so
+       the bridge reads focalLength + apertures straight out of the USD stage,
+       which is exact. Point this at whichever scene is being run. -->
+  <arg name="usd_stage" default=""/>
+  <arg name="usd_camera_prim" default="CameraLeft2"/>
+
+  <!-- Last-resort guess, only used when usd_stage is unset or unreadable. -->
+  <arg name="fallback_hfov_deg" default="90.0"/>
+
+  <!-- Isaac publishes in the camera optical frame; leave empty to inherit from
+       the incoming image headers. -->
+  <arg name="output_frame_id" default=""/>
+
+  <node pkg="nav_bridge" type="bridge_node.py" name="semantic_costmap_bridge" output="screen">
+    <param name="rgb_topic" value="$(arg rgb_topic)"/>
+    <param name="depth_topic" value="$(arg depth_topic)"/>
+    <param name="camera_info_topic" value="$(arg camera_info_topic)"/>
+    <param name="output_topic" value="$(arg output_topic)"/>
+
+    <param name="checkpoint" value="$(arg checkpoint)"/>
+    <param name="navigation_config" value="$(arg navigation_config)"/>
+    <param name="device" value="$(arg device)"/>
+
+    <param name="stride" value="$(arg stride)"/>
+    <param name="min_depth" value="$(arg min_depth)"/>
+    <param name="max_depth" value="$(arg max_depth)"/>
+    <param name="drop_ceiling" value="$(arg drop_ceiling)"/>
+    <param name="max_rate_hz" value="$(arg max_rate_hz)"/>
+    <param name="min_points" value="$(arg min_points)"/>
+
+    <param name="usd_stage" value="$(arg usd_stage)"/>
+    <param name="usd_camera_prim" value="$(arg usd_camera_prim)"/>
+    <param name="fallback_hfov_deg" value="$(arg fallback_hfov_deg)"/>
+    <param name="output_frame_id" value="$(arg output_frame_id)"/>
+  </node>
+</launch>

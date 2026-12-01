@@ -1,0 +1,15 @@
+diff --git a/scripts/run_isaacenv.py b/scripts/run_isaacenv.py
+index 67cba05..3083a07 100644
+--- a/scripts/run_isaacenv.py
++++ b/scripts/run_isaacenv.py
+@@ -31,8 +31,8 @@ manager.set_extension_enabled_immediate("isaacsim.ros1.bridge", True)
+ 
+ # Core imports after SimulationApp is initialized
+ from isaacsim.core.utils.stage import open_stage
+-from omni.isaac.core.utils.prims import get_prim_at_path
+-from omni.isaac.core import World
++from isaacsim.core.utils.prims import get_prim_at_path
++from isaacsim.core.api import World
+ import omni.timeline
+ import omni.usd
+ import omni.graph.core as og  # Use Omnigraph directly

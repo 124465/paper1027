@@ -1,0 +1,172 @@
+{
+  "ignore_index": 255,
+  "nav_class_ids": {
+    "obstacle": 0,
+    "traversable": 1,
+    "risky": 2,
+    "unknown": 3
+  },
+  "risk_level_ids": {
+    "low": 0,
+    "medium": 1,
+    "high": 2,
+    "unknown": 3
+  },
+  "defaults": {
+    "nav_class": "unknown",
+    "risk_level": "unknown",
+    "cost": 255
+  },
+  "label_rules": {
+    "0": {
+      "name": "void",
+      "nav_class": "unknown",
+      "risk_level": "unknown",
+      "cost": 255
+    },
+    "1": {
+      "name": "dirt",
+      "nav_class": "traversable",
+      "risk_level": "low",
+      "cost": 20
+    },
+    "2": {
+      "name": "sand",
+      "nav_class": "risky",
+      "risk_level": "high",
+      "cost": 120
+    },
+    "3": {
+      "name": "grass",
+      "nav_class": "risky",
+      "risk_level": "medium",
+      "cost": 80
+    },
+    "4": {
+      "name": "tree",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "5": {
+      "name": "pole",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "6": {
+      "name": "water",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "7": {
+      "name": "sky",
+      "nav_class": "unknown",
+      "risk_level": "unknown",
+      "cost": 255
+    },
+    "8": {
+      "name": "vehicle",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "9": {
+      "name": "container/generic-object",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "10": {
+      "name": "asphalt",
+      "nav_class": "traversable",
+      "risk_level": "low",
+      "cost": 10
+    },
+    "11": {
+      "name": "gravel",
+      "nav_class": "risky",
+      "risk_level": "medium",
+      "cost": 90
+    },
+    "12": {
+      "name": "building",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "13": {
+      "name": "mulch",
+      "nav_class": "risky",
+      "risk_level": "medium",
+      "cost": 70
+    },
+    "14": {
+      "name": "rock-bed",
+      "nav_class": "risky",
+      "risk_level": "high",
+      "cost": 130
+    },
+    "15": {
+      "name": "log",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "16": {
+      "name": "bicycle",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "17": {
+      "name": "person",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "18": {
+      "name": "fence",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "19": {
+      "name": "bush",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "20": {
+      "name": "sign",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "21": {
+      "name": "rock",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    },
+    "22": {
+      "name": "bridge",
+      "nav_class": "traversable",
+      "risk_level": "medium",
+      "cost": 40
+    },
+    "23": {
+      "name": "concrete",
+      "nav_class": "traversable",
+      "risk_level": "low",
+      "cost": 15
+    },
+    "24": {
+      "name": "picnic-table",
+      "nav_class": "obstacle",
+      "risk_level": "high",
+      "cost": 255
+    }
+  }
+}
