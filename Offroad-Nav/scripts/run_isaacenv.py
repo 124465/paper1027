@@ -50,6 +50,11 @@ import threading
 import os
 import signal
 import sys
+import math
+import numpy as np
+from PIL import Image as PILImage
+import omni.replicator.core as rep
+from pxr import Gf, Sdf, Usd, UsdGeom, UsdShade
 
 
 # Global flag for shutdown
@@ -245,6 +250,122 @@ class TrajectoryRecorder:
         self.save_csv()  # Save current run to CSV
         self.save_pdf()  # Generate PDF with all runs
 
+
+class TopDownRecorder:
+    """Records top-down map frames with a proxy marker tracking the robot.
+
+    The robot mesh is hidden (it crashes RTX when rendered from high altitude)
+    and replaced by a small emissive sphere whose position is updated each
+    frame from the robot prim's world transform.
+    """
+
+    def __init__(self, stage, center, size, res, out_dir):
+        self.stage = stage
+        self.out_dir = out_dir
+        os.makedirs(out_dir, exist_ok=True)
+
+        cx, cy = float(center[0]), float(center[1])
+        fov = math.radians(12.0)
+        z = size / (2.0 * math.tan(fov / 2.0))
+
+        # --- top-down camera ---
+        cam_path = "/World/_TopViewCam"
+        UsdGeom.Camera.Define(stage, cam_path)
+        cam = UsdGeom.Camera(stage.GetPrimAtPath(cam_path))
+        cam.GetProjectionAttr().Set(UsdGeom.Tokens.perspective)
+        cam.GetFocalLengthAttr().Set(100.0)
+        cam.GetHorizontalApertureAttr().Set(20.955)
+        cam.GetVerticalApertureAttr().Set(20.955)
+        cam.GetClippingRangeAttr().Set(Gf.Vec2f(0.1, 100000.0))
+        xf = UsdGeom.Xformable(stage.GetPrimAtPath(cam_path))
+        xf.ClearXformOpOrder()
+        xf.AddTranslateOp().Set(Gf.Vec3d(cx, cy, z))
+
+        # --- hide robot mesh (prevents RTX segfault from high altitude) ---
+        self.robot_prim_path = self._find_robot(stage)
+        if self.robot_prim_path:
+            prim = stage.GetPrimAtPath(self.robot_prim_path)
+            UsdGeom.Imageable(prim).MakeInvisible()
+            print(f"[TopDown] Hidden robot mesh at {self.robot_prim_path}")
+        else:
+            print("[TopDown] WARN: robot prim not found; proxy will stay at centre")
+
+        # --- proxy marker (emissive red sphere) ---
+        marker_path = "/World/_RobotProxy"
+        UsdGeom.Sphere.Define(stage, marker_path)
+        sphere = UsdGeom.Sphere(stage.GetPrimAtPath(marker_path))
+        sphere.GetRadiusAttr().Set(1.5)
+        mat_path = marker_path + "_Mat"
+        mat = UsdShade.Material.Define(stage, mat_path)
+        shader = UsdShade.Shader.Define(stage, mat_path + "/PBR")
+        shader.CreateIdAttr("UsdPreviewSurface")
+        shader.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set((1.0, 0.0, 0.0))
+        shader.CreateInput("emissiveColor", Sdf.ValueTypeNames.Color3f).Set((1.0, 0.0, 0.0))
+        mat.CreateSurfaceOutput().ConnectToSource(
+            shader.CreateOutput("surface", Sdf.ValueTypeNames.Token))
+        UsdShade.MaterialBindingAPI.Apply(
+            stage.GetPrimAtPath(marker_path)).Bind(mat)
+        marker_xf = UsdGeom.Xformable(stage.GetPrimAtPath(marker_path))
+        marker_xf.ClearXformOpOrder()
+        self.marker_translate = marker_xf.AddTranslateOp()
+        self.marker_translate.Set(Gf.Vec3d(cx, cy, 1.0))
+
+        # --- render product + annotator ---
+        self.rp = rep.create.render_product(cam_path, (res, res))
+        self.ann = rep.AnnotatorRegistry.get_annotator("rgb")
+        self.ann.attach(self.rp)
+        for _ in range(5):
+            rep.orchestrator.step(rt_subframes=4)
+
+        self.frame_count = 0
+        print(f"[TopDown] cam=({cx},{cy},{z:.0f}) size={size} res={res} -> {out_dir}")
+
+    @staticmethod
+    def _find_robot(stage):
+        for path in ("/map/barakuda/barakuda/barakuda/barakuda",
+                     "/map/odom/odom/barakuda"):
+            prim = stage.GetPrimAtPath(path)
+            if prim and prim.IsValid():
+                return path
+        for prim in stage.Traverse():
+            if prim.GetName() == "barakuda" and prim.IsA(UsdGeom.Xformable):
+                return prim.GetPath().pathString
+        return None
+
+    def _robot_world_pos(self):
+        if not self.robot_prim_path:
+            return None, None
+        prim = self.stage.GetPrimAtPath(self.robot_prim_path)
+        if not prim or not prim.IsValid():
+            return None, None
+        xf = UsdGeom.Xformable(prim)
+        wt = xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default())
+        t = wt.ExtractTranslation()
+        return float(t[0]), float(t[1])
+
+    def update(self):
+        rx, ry = self._robot_world_pos()
+        if rx is not None:
+            self.marker_translate.Set(Gf.Vec3d(rx, ry, 1.0))
+        rep.orchestrator.step(rt_subframes=1)
+        data = self.ann.get_data()
+        if data is not None and len(data) > 0:
+            arr = np.asarray(data)
+            rgb = arr[:, :, :3] if arr.ndim == 3 and arr.shape[2] >= 3 else arr
+            PILImage.fromarray(rgb.astype(np.uint8)).save(
+                os.path.join(self.out_dir, f"frame_{self.frame_count:06d}.png"))
+            self.frame_count += 1
+            if self.frame_count % 30 == 0:
+                print(f"[TopDown] {self.frame_count} frames", flush=True)
+
+    def close(self):
+        try:
+            self.ann.detach()
+        except Exception:
+            pass
+        print(f"[TopDown] total frames: {self.frame_count}")
+
+
 def access_sensor_graph(cam_name, cam_state, lidar):
     stage = omni.usd.get_context().get_stage()
     sensor_graph_path = "/map/odom/odom/barakuda/SensorGraph"
@@ -321,7 +442,9 @@ def access_sensor_graph(cam_name, cam_state, lidar):
                 enabled_attr.set(False)
             print("Disabling Lidar")
 
-def run(path_stage, odom_topic="/imu/odometry", output_dir='/lvhome/run-stack-nav', sensor='lidar', record=False):
+def run(path_stage, odom_topic="/imu/odometry", output_dir='/lvhome/run-stack-nav',
+        sensor='lidar', record=False,
+        topdown_dir=None, topdown_center=None, topdown_size=80.0, topdown_res=1024):
     global shutdown_requested
 
     # Resolve to absolute path relative to the current working directory
@@ -330,9 +453,10 @@ def run(path_stage, odom_topic="/imu/odometry", output_dir='/lvhome/run-stack-na
 
     # Load your USD
     open_stage(path_stage)
-    
+
     # Create a World instance to manage the simulation
     world = World()
+    stage = omni.usd.get_context().get_stage()
 
     # robot_prim_path = "/map/barakuda/barakuda/barakuda/barakuda"
     # robot_prim = get_prim_at_path(robot_prim_path)
@@ -380,13 +504,27 @@ def run(path_stage, odom_topic="/imu/odometry", output_dir='/lvhome/run-stack-na
         world.step(render=True)
 
     access_sensor_graph(cam_name, cam_state, lidar)
-    
+
+    # --- top-down recorder ---
+    topdown = None
+    if topdown_dir:
+        if topdown_center is None:
+            topdown_center = (0.0, 0.0)
+        topdown = TopDownRecorder(stage, topdown_center, topdown_size,
+                                  topdown_res, topdown_dir)
+
     # Main loop - check for shutdown flag
+    step_count = 0
     while simulation_app.is_running() and not shutdown_requested:
         world.step(render=True)
         time.sleep(0.033)
-    
+        step_count += 1
+        if topdown and step_count % 15 == 0:  # low-freq top-down (minimise render overhead)
+            topdown.update()
+
     # Cleanup
+    if topdown is not None:
+        topdown.close()
     if recorder is not None:
         print("[Main] Exiting main loop, saving data...")
         recorder.stop()
@@ -401,6 +539,17 @@ if __name__ == '__main__':
     parser.add_argument('--sensor', type=str, choices=['lidar', 'mono', 'stereo'], help='Sensor type: lidar, mono, or stereo')
     parser.add_argument('--record', action='store_true', help='Enable trajectory recording')
     parser.add_argument('--gui', action='store_true', help='Run with Isaac Sim GUI (default: headless)')
+    parser.add_argument('--topdown-dir', default=None, help='If set, record top-down map frames to this directory')
+    parser.add_argument('--topdown-center', default=None, help='Top-down camera centre cx,cy in world metres')
+    parser.add_argument('--topdown-size', type=float, default=80.0, help='Top-down footprint size in metres')
+    parser.add_argument('--topdown-res', type=int, default=1024, help='Top-down image resolution')
     args = parser.parse_args()
-    
-    run(args.stage, odom_topic=args.odom_topic, output_dir=args.output_dir, sensor=args.sensor, record=args.record)
+
+    td_center = None
+    if args.topdown_center:
+        td_center = [float(v) for v in args.topdown_center.split(",")]
+
+    run(args.stage, odom_topic=args.odom_topic, output_dir=args.output_dir,
+        sensor=args.sensor, record=args.record,
+        topdown_dir=args.topdown_dir, topdown_center=td_center,
+        topdown_size=args.topdown_size, topdown_res=args.topdown_res)

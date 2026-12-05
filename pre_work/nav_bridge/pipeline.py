@@ -37,6 +37,7 @@ from nav_bridge.semantics import (
     resize_cost_map,
     summarize_costs,
 )
+from nav_bridge.semantic_tasks import apply_surface_preference
 
 
 @dataclass
@@ -132,6 +133,7 @@ class SemanticCostPipeline:
         image_rgb: np.ndarray,
         depth: np.ndarray,
         intrinsics: PinholeIntrinsics,
+        preferred_surface: Optional[str] = None,
     ) -> FrameResult:
         """Full pipeline for one frame.
 
@@ -146,6 +148,14 @@ class SemanticCostPipeline:
 
         depth = np.asarray(depth, dtype=np.float32)
         cost_map = resize_cost_map(cost_small, depth.shape)
+        if preferred_surface:
+            classes_aligned = resize_cost_map(raw_classes, depth.shape)
+            cost_map = apply_surface_preference(
+                classes_aligned,
+                cost_map,
+                self.config,
+                preferred_surface,
+            )
 
         points, pixel_index = depth_to_points(
             depth,

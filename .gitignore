@@ -43,3 +43,6 @@ Offroad-Nav/terrain.generator/data/textures/Steinwurzel_Normal.tif
 
 # 本地符号链接（指向被忽略的 isaac）
 Offroad-Nav/assets/isaac
+
+# Navigation videos are explicitly requested for the GitHub upload.
+!Offroad-Nav/figs/videos/*.mp4

@@ -9,8 +9,9 @@ Consumed by ``elevation_mapping_cupy`` via ``barakuda_bringup``'s
 ``config/vln/emc_setup.yaml``, so the rest of the Offroad-Nav stack
 (move_base_flex, TEB, costmaps) runs unchanged.
 
-Only this module imports ROS. Everything it depends on lives in
-:mod:`nav_bridge.pipeline` and is unit-tested without ROS.
+Perception logic lives in :mod:`nav_bridge.pipeline` and is unit-tested without
+ROS. The separate :mod:`nav_bridge.semantic_task_node` owns task-level ROS
+actions and never publishes velocity commands.
 """
 
 from __future__ import annotations
@@ -30,12 +31,14 @@ import rospy
 import message_filters
 from sensor_msgs.msg import CameraInfo, Image, PointCloud2, PointField
 from sensor_msgs import point_cloud2
+from geometry_msgs.msg import PointStamped
 from std_msgs.msg import String
 from cv_bridge import CvBridge
 
 from nav_bridge.config import BridgeConfig, BridgeStats
 from nav_bridge.pipeline import SemanticCostPipeline, load_model_from_checkpoint
 from nav_bridge.pointcloud import PinholeIntrinsics
+from nav_bridge.semantic_targeting import detect_target_point
 from navigation.label_mapping import load_navigation_config
 
 
@@ -51,13 +54,17 @@ class SemanticBridgeNode:
         self.bridge = CvBridge()
         self.intrinsics = None
         self._lock = threading.Lock()
+        self._preference_lock = threading.Lock()
+        self._preferred_surface = None
         self._last_publish = 0.0
+        self._last_target_publish = 0.0
 
         rospy.loginfo("[nav_bridge] loading checkpoint %s", self.cfg.checkpoint)
         model, label_values, ckpt = load_model_from_checkpoint(
             self.cfg.checkpoint, device=self.cfg.model_device
         )
         nav_config = load_navigation_config(_resolve_path(self.cfg.navigation_config))
+        self.navigation_config = nav_config
 
         self.pipeline = SemanticCostPipeline(
             model=model,
@@ -80,6 +87,15 @@ class SemanticBridgeNode:
         self.stats_pub = rospy.Publisher(
             self.cfg.output_topic.rstrip("/") + "/stats", String, queue_size=1
         )
+        self.target_pub = rospy.Publisher(
+            "/semantic_nav/target/building", PointStamped, queue_size=1
+        )
+        self.preference_sub = rospy.Subscriber(
+            "/semantic_nav/preferred_surface",
+            String,
+            self._on_preferred_surface,
+            queue_size=1,
+        )
 
         self.info_sub = rospy.Subscriber(
             self.cfg.camera_info_topic, CameraInfo, self._on_camera_info, queue_size=1
@@ -97,6 +113,15 @@ class SemanticBridgeNode:
             self.cfg.rgb_topic, self.cfg.depth_topic,
             self.cfg.camera_info_topic, self.cfg.output_topic,
         )
+
+    def _on_preferred_surface(self, msg):
+        surface = msg.data.strip().lower() or None
+        if surface not in (None, "grass"):
+            rospy.logwarn("[nav_bridge] unsupported preferred surface %r; clearing", surface)
+            surface = None
+        with self._preference_lock:
+            self._preferred_surface = surface
+        rospy.loginfo("[nav_bridge] route preference: %s", surface or "default")
 
     # ------------------------------------------------------------------ params
     def _load_params(self):
@@ -162,8 +187,15 @@ class SemanticBridgeNode:
             return
 
         try:
+            with self._preference_lock:
+                preferred_surface = self._preferred_surface
             with self._lock:
-                result = self.pipeline.run(rgb, depth, self.intrinsics)
+                result = self.pipeline.run(
+                    rgb,
+                    depth,
+                    self.intrinsics,
+                    preferred_surface=preferred_surface,
+                )
         except Exception as exc:
             self._reject(f"pipeline: {exc}")
             return
@@ -174,9 +206,49 @@ class SemanticBridgeNode:
 
         frame_id = self.cfg.output_frame_id or depth_msg.header.frame_id or rgb_msg.header.frame_id
         self._publish(result, frame_id, depth_msg.header.stamp)
+        self._publish_target_observation(
+            result.raw_classes, depth, self.intrinsics, depth_msg
+        )
         self._last_publish = now
 
     # -------------------------------------------------------------- helpers
+    def _publish_target_observation(self, raw_classes, depth, intrinsics, depth_msg):
+        now = time.time()
+        if now - self._last_target_publish < 0.5:
+            return
+        self._last_target_publish = now
+        if not depth_msg.header.frame_id:
+            rospy.logwarn_throttle(10.0, "[nav_bridge] target observation has no frame_id")
+            return
+        try:
+            detection = detect_target_point(
+                raw_classes,
+                depth,
+                intrinsics,
+                self.navigation_config,
+                target_name="building",
+                min_depth=self.cfg.min_depth,
+                max_depth=self.cfg.max_depth,
+            )
+        except Exception as exc:
+            rospy.logwarn_throttle(5.0, "[nav_bridge] target detection failed: %s", exc)
+            return
+        if detection is None:
+            return
+        xyz, pixels, median_depth = detection
+        msg = PointStamped()
+        msg.header = depth_msg.header
+        msg.point.x = float(xyz[0])
+        msg.point.y = float(xyz[1])
+        msg.point.z = float(xyz[2])
+        self.target_pub.publish(msg)
+        rospy.loginfo_throttle(
+            5.0,
+            "[nav_bridge] building visible: %d pixels, depth %.1fm",
+            pixels,
+            median_depth,
+        )
+
     _warned_fallback = False
 
     def _try_usd_intrinsics(self, width: int, height: int) -> bool:

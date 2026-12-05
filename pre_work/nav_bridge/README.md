@@ -158,3 +158,8 @@ rostopic hz /elevation_mapping/elevation_map_raw
    尺度错误的高程图。要么用 Isaac 的 `/cam2/depth`（真值深度），要么先用
    地面平面标定把相对深度换算成米。
 4. **`hard.usd` 疑似自引用损坏**，先用 `easy.usd` / `medium.usd` 验证链路。
+
+## 多语言语义导航
+
+自然语言任务节点、中文/英语/俄语指令、运行方式和已知限制见
+[`SEMANTIC_NAVIGATION.md`](SEMANTIC_NAVIGATION.md)。
